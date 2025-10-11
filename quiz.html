@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - SAQ Laboratory</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="quiz-page">
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+        <div class="container">
+            <div class="quiz-header-content">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+                <h1>Quiz SAQ Laboratory</h1>
+                <div class="warning-counter">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Peringatan: <strong id="warningCount">0</strong>/3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setupScreen" class="setup-screen">
+        <div class="setup-container">
+            <div class="setup-card">
+                <h2><i class="fas fa-video"></i> Setup Webcam & Instruksi</h2>
+                <div class="webcam-preview-container">
+                    <video id="setupWebcam" autoplay muted></video>
+                    <p class="webcam-status" id="webcamStatus">Mengaktifkan webcam...</p>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> Peraturan Quiz:</h3>
+                    <ul>
+                        <li><i class="fas fa-ban"></i> Dilarang mengambil screenshot</li>
+                        <li><i class="fas fa-ban"></i> Dilarang berpindah tab atau keluar dari halaman quiz</li>
+                        <li><i class="fas fa-ban"></i> Dilarang klik kanan, inspect element, atau menggunakan developer tools</li>
+                        <li><i class="fas fa-ban"></i> Dilarang menggunakan shortcut keyboard untuk debugging (F12, Ctrl+Shift+I, dll)</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Anda akan mendapat <strong>3x peringatan</strong></li>
+                        <li><i class="fas fa-times-circle"></i> Setelah 3x peringatan, quiz akan <strong>otomatis diakhiri</strong></li>
+                        <li><i class="fas fa-video"></i> Webcam akan merekam selama quiz berlangsung</li>
+                    </ul>
+                </div>
+
+                <div class="form-url-input">
+                    <label for="formUrl"><i class="fas fa-link"></i> Masukkan URL Microsoft Form:</label>
+                    <input type="url" id="formUrl" placeholder="https://forms.office.com/..." required>
+                    <small>Contoh: https://forms.office.com/Pages/ResponsePage.aspx?id=...</small>
+                </div>
+
+                <div class="setup-actions">
+                    <button id="startQuizBtn" class="btn btn-primary btn-large" disabled>
+                        <i class="fas fa-play"></i> Mulai Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="quiz-screen" style="display: none;">
+        <div class="quiz-layout">
+            <!-- Webcam Monitor -->
+            <div class="webcam-monitor">
+                <div class="webcam-container">
+                    <video id="webcam" autoplay muted></video>
+                    <div class="recording-indicator">
+                        <span class="rec-dot"></span>
+                        <span>RECORDING</span>
+                    </div>
+                    <div class="webcam-controls">
+                        <span class="timer" id="timer">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Content -->
+            <div class="quiz-content">
+                <iframe id="quizFrame" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div id="warningModal" class="modal">
+        <div class="modal-content warning-modal">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2>Peringatan!</h2>
+            <p id="warningMessage"></p>
+            <p class="warning-count-text">Ini adalah peringatan ke-<strong id="modalWarningCount">1</strong> dari 3</p>
+            <button id="closeWarningBtn" class="btn btn-warning">Mengerti</button>
+        </div>
+    </div>
+
+    <!-- Final Warning Modal -->
+    <div id="finalWarningModal" class="modal">
+        <div class="modal-content final-warning-modal">
+            <div class="modal-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <h2>Quiz Diakhiri!</h2>
+            <p>Anda telah menerima 3 peringatan. Quiz Anda telah diakhiri secara otomatis.</p>
+            <p>Silakan hubungi instruktur untuk informasi lebih lanjut.</p>
+            <a href="index.html" class="btn btn-danger">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
