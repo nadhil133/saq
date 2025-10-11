@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAQ - Software Architecture & Quality Laboratory</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-code"></i>
+                        <span>SAQ Lab</span>
+                    </div>
+                </div>
+                <nav class="navigation">
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#structure">Struktur</a></li>
+                        <li><a href="#admin" id="admin-link" style="display: none;">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            Software Architecture & Quality Laboratory
+                        </h1>
+                        <p class="hero-description">
+                            Platform quiz online dengan sistem monitoring keamanan yang canggih untuk menjamin integritas ujian.
+                        </p>
+                        <div class="hero-actions">
+                            <button onclick="showSection('quiz')" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Mulai Quiz
+                            </button>
+                            <button onclick="showSection('structure')" class="btn btn-secondary">
+                                <i class="fas fa-users"></i>
+                                Lihat Struktur
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="floating-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Secure Quiz Platform</h3>
+                            <p>Monitoring real-time dengan webcam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="container">
+                <div class="quiz-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Sistem Quiz SAQ</h2>
+                    <div class="quiz-status" id="quiz-status">
+                        <div class="status-indicator">
+                            <span class="status-dot ready"></span>
+                            <span>Siap Memulai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warning System -->
+                <div class="warning-system" id="warning-system">
+                    <div class="warning-counter">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Peringatan: <span id="warning-count">0</span>/3</span>
+                    </div>
+                    <div class="warning-message" id="warning-message"></div>
+                </div>
+
+                <!-- Camera Preview -->
+                <div class="camera-section">
+                    <div class="camera-preview">
+                        <video id="user-camera" autoplay muted playsinline></video>
+                        <div class="camera-overlay">
+                            <div class="recording-indicator">
+                                <div class="recording-dot"></div>
+                                <span>Monitoring Aktif</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button id="start-camera" class="btn btn-primary">
+                            <i class="fas fa-video"></i>
+                            Aktifkan Kamera
+                        </button>
+                        <button id="start-quiz" class="btn btn-success" disabled>
+                            <i class="fas fa-play"></i>
+                            Mulai Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Container -->
+                <div class="quiz-container" id="quiz-container" style="display: none;">
+                    <div class="quiz-info">
+                        <div class="info-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Kamera: Aktif</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Anti-Cheat: Aktif</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="quiz-timer">00:00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Microsoft Forms Iframe akan dimuat di sini -->
+                    <div class="form-container">
+                        <iframe id="ms-form" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Quiz Setup -->
+                <div class="quiz-setup" id="quiz-setup">
+                    <h3>Pengaturan Quiz</h3>
+                    <div class="form-group">
+                        <label for="form-url">URL Microsoft Forms:</label>
+                        <input type="url" id="form-url" placeholder="https://forms.office.com/..." class="form-input">
+                    </div>
+                    <div class="setup-checklist">
+                        <div class="checklist-item" id="camera-check">
+                            <i class="fas fa-times text-danger"></i>
+                            <span>Kamera belum aktif</span>
+                        </div>
+                        <div class="checklist-item" id="form-check">
+                            <i class="fas fa-times text-danger"></i>
+                            <span>URL Forms belum diisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structure Section -->
+        <section id="structure" class="section">
+            <div class="container">
+                <div class="structure-header">
+                    <h2><i class="fas fa-sitemap"></i> Struktur Organisasi SAQ</h2>
+                    <p>Tim Software Architecture & Quality Laboratory</p>
+                </div>
+                
+                <div class="structure-upload">
+                    <div class="upload-area" id="structure-upload">
+                        <div class="upload-placeholder">
+                            <i class="fas fa-upload"></i>
+                            <h3>Upload Foto Struktur Organisasi</h3>
+                            <p>Klik atau drag & drop gambar struktur organisasi di sini</p>
+                            <input type="file" id="structure-file" accept="image/*" hidden>
+                            <button onclick="document.getElementById('structure-file').click()" class="btn btn-primary">
+                                <i class="fas fa-folder-open"></i>
+                                Pilih File
+                            </button>
+                        </div>
+                    </div>
+                    <div class="structure-display" id="structure-display" style="display: none;">
+                        <img id="structure-image" src="" alt="Struktur Organisasi SAQ">
+                        <button onclick="removeStructure()" class="btn btn-danger">
+                            <i class="fas fa-trash"></i>
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="section">
+            <div class="container">
+                <div class="admin-header">
+                    <h2><i class="fas fa-cog"></i> Panel Administrator</h2>
+                    <div class="admin-auth" id="admin-auth">
+                        <div class="auth-form">
+                            <h3>Login Administrator</h3>
+                            <div class="form-group">
+                                <label for="admin-password">Password Admin:</label>
+                                <input type="password" id="admin-password" placeholder="Masukkan password admin" class="form-input">
+                            </div>
+                            <button onclick="adminLogin()" class="btn btn-primary">
+                                <i class="fas fa-key"></i>
+                                Login
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-panel" id="admin-panel" style="display: none;">
+                        <div class="admin-grid">
+                            <div class="admin-card">
+                                <h3><i class="fas fa-video"></i> Monitor Webcam</h3>
+                                <div class="webcam-grid" id="webcam-grid">
+                                    <p>Belum ada peserta quiz aktif</p>
+                                </div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <h3><i class="fas fa-exclamation-triangle"></i> Log Peringatan</h3>
+                                <div class="warning-log" id="warning-log">
+                                    <p>Belum ada peringatan</p>
+                                </div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <h3><i class="fas fa-users"></i> Peserta Aktif</h3>
+                                <div class="active-users" id="active-users">
+                                    <p>Belum ada peserta aktif</p>
+                                </div>
+                            </div>
+                            
+                            <div class="admin-card">
+                                <h3><i class="fas fa-cog"></i> Pengaturan</h3>
+                                <div class="admin-settings">
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="auto-record" checked>
+                                            Auto Record Webcam
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="strict-mode" checked>
+                                            Mode Ketat (Langsung Terminate)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SAQ Laboratory</h4>
+                    <p>Software Architecture & Quality</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Fitur</h4>
+                    <ul>
+                        <li>Quiz Online Aman</li>
+                        <li>Monitoring Webcam</li>
+                        <li>Anti-Cheat System</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Teknologi</h4>
+                    <ul>
+                        <li>HTML5 & CSS3</li>
+                        <li>JavaScript ES6+</li>
+                        <li>WebRTC API</li>
+                        <li>Microsoft Forms Integration</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAQ Laboratory. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
