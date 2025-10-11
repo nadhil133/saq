@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Architecture & Quality Laboratory</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <div class="logo-container">
+                        <img id="logo" src="placeholder-logo.png" alt="SAQ Logo" class="logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-placeholder">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>SAQ</span>
+                        </div>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#home" class="nav-link active">Beranda</a></li>
+                        <li><a href="#about" class="nav-link">Tentang</a></li>
+                        <li><a href="#structure" class="nav-link">Struktur</a></li>
+                        <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                    </ul>
+                    <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Software Architecture & Quality Laboratory</h1>
+                <p class="hero-subtitle">Platform Quiz Terintegrasi dengan Monitoring Webcam untuk Integritas Akademik</p>
+                <div class="hero-buttons">
+                    <a href="quiz.html" class="btn btn-primary">
+                        <i class="fas fa-clipboard-check"></i> Mulai Quiz
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Fitur Unggulan</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Anti-Cheating System</h3>
+                    <p>Deteksi otomatis untuk screenshot, tab switching, dan shortcut yang tidak diizinkan dengan sistem 3x peringatan</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Webcam Monitoring</h3>
+                    <p>Monitoring real-time dengan rekaman webcam selama pelaksanaan quiz untuk memastikan integritas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Fully Responsive</h3>
+                    <p>Bekerja sempurna di semua perangkat: smartphone, tablet, laptop, dan desktop</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microsoft"></i>
+                    </div>
+                    <h3>Microsoft Form Integration</h3>
+                    <p>Integrasi langsung dengan Microsoft Form untuk kemudahan pengelolaan quiz</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang SAQ Lab</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Laboratorium Software Architecture & Quality (SAQ) adalah pusat keunggulan untuk pendidikan dan penelitian dalam arsitektur perangkat lunak dan quality assurance.</p>
+                    <p>Platform quiz kami dirancang dengan teknologi terkini untuk memastikan pelaksanaan ujian yang fair dan terpercaya dengan sistem monitoring komprehensif.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check"></i> Deteksi kecurangan otomatis</li>
+                        <li><i class="fas fa-check"></i> Rekaman video untuk audit</li>
+                        <li><i class="fas fa-check"></i> Interface user-friendly</li>
+                        <li><i class="fas fa-check"></i> Laporan komprehensif</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section id="structure" class="structure">
+        <div class="container">
+            <h2 class="section-title">Struktur Organisasi SAQ</h2>
+            <div class="structure-upload">
+                <div class="upload-container">
+                    <img id="structureImage" src="placeholder-structure.png" alt="Struktur Organisasi SAQ" class="structure-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="structure-placeholder">
+                        <i class="fas fa-sitemap"></i>
+                        <p>Upload gambar struktur organisasi</p>
+                        <small>Ganti gambar placeholder-structure.png dengan struktur organisasi Anda</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Software Architecture & Quality Laboratory. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
